@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.chrome-profile/
+Reportes_Bonificaciones/
+logs/
+*.egg-info/
+.DS_Store
+Thumbs.db

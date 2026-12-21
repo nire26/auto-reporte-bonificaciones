@@ -1,0 +1,60 @@
+# URL del portal HIS.
+# Si "url" está vacío, se lee automáticamente desde el archivo indicado en "url_file".
+url: ""
+url_file: "url"
+
+# Fecha fin global (igual para todas las organizaciones), formato dd/mm/aaaa
+fecha_fin_global: "30/11/2026"
+
+# Máximo de meses calendario por bloque de descarga (sin solapar ni dejar huecos)
+max_meses_por_bloque: 2
+
+# Carpetas
+carpeta_salida: "Reportes_Bonificaciones"
+# Dejar en null para autodetectar ~/Downloads o ~/Descargas
+carpeta_descargas: null
+
+# Lista de organizaciones (texto exacto del menú desplegable) y su fecha de inicio (dd/mm/aaaa)
+organizaciones:
+  - nombre: "R200-Clínica Iquique S.A."
+    fecha_inicio: "01/05/2025"
+  - nombre: "R154-Clínica Regional de Elqui SpA"
+    fecha_inicio: "01/04/2026"
+  - nombre: "R552-CLÍNICA MAGALLANES SPA"
+    fecha_inicio: "01/11/2026"
+
+# Configuración de Google Chrome / Playwright
+navegador:
+  # "persistent": abre Google Chrome usando un perfil persistente (inicias sesión una vez)
+  # "cdp": se conecta a una instancia de Google Chrome ya abierta con --remote-debugging-port=9222
+  modo: "persistent"
+  cdp_url: "http://127.0.0.1:9222"
+  channel: "chrome"
+  user_data_dir: ".chrome-profile"
+  headless: false
+
+# Timeouts y reintentos
+timeouts:
+  login_segundos: 300
+  descarga_segundos: 600
+  accion_ms: 30000
+  estabilidad_archivo_segundos: 1.5
+  reintentos_por_bloque: 1
+
+# Selectores configurables (dejar en null para usar heurísticas automáticas compatibles con TrakCare)
+selectores:
+  main_menu: '[title="Main Menu"]'
+  caja: null
+  expandir_arbol: null
+  reporte_bonificaciones: null
+  organizacion: null
+  fecha_inicio: null
+  fecha_final: null
+  ok: null
+  sin_registros_patrones:
+    - "sin registros"
+    - "no se encontraron registros"
+    - "no existen registros"
+    - "sin datos"
+    - "no se encontraron datos"
+    - "no data"
