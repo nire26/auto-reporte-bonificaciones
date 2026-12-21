@@ -1,0 +1,35 @@
+Objetivo: Automatizar en Google Chrome la descarga del "Reporte de Bonificaciones" desde el portal HIS para múltiples organizaciones/clínicas, y luego consolidar todos los reportes descargados de cada organización en un único archivo evitando la conversión a notación científica.
+Configuración del navegador:
+- Utiliza Google Chrome (con mi sesión ya abierta / o espera a que yo inicie sesión antes de comenzar).
+- Espera obligatoria de descarga: Tras presionar "Ok", el reporte puede tardar en generarse. Debes esperar a que el archivo se descargue completamente en la carpeta de Descargas de Chrome (que no exista ningún archivo temporal .crdownload) antes de repetir el ciclo.
+Configuración de Organizaciones y Fechas:
+- Fecha fin global (igual para todas): [Ej: 30/11/2026]
+- Lista de organizaciones y su fecha de inicio:
+Organización (texto exacto en menú desplegable)|Fecha Inicio (dd/mm/aaaa)
+[R200-Clínica Iquique S.A.][Ej: 01/05/2025]
+[R154-Clínica Regional de Elqui SpA][Ej: 01/04/2026]
+[R552-CLÍNICA MAGALLANES SPA][Ej: 01/11/2026]
+
+Regla de división de fechas:
+- Para cada organización, toma su Fecha Inicio y avanza en bloques consecutivos de máximo 2 meses sin solapar días ni dejar huecos, hasta alcanzar la Fecha fin global.
+- El último bloque puede ser menor a 2 meses si así cuadra con la Fecha fin global.
+- Formato obligatorio para todos los campos de fecha: dd/mm/aaaa.
+Secuencia paso a paso en el portal:
+A. Navegación inicial (se hace una sola vez al principio):
+1. Haz clic en el botón del menú principal (selector: [title="Main Menu"], ícono de tres líneas horizontales verdes en la esquina superior izquierda).
+2. Haz clic en el botón "caja".
+3. Marca el checkbox "expandir arbol".
+B. Bucle de descarga (repetir para cada Organización y por cada bloque de 2 meses):
+1. Haz clic en el botón "Descargar Reporte de Bonificaciones".
+2. En el textbox/menú desplegable "Organizacion", selecciona la organización correspondiente.
+3. En el campo de texto "fecha Inicio", ingresa la fecha inicial del bloque actual en formato dd/mm/aaaa.
+4. En el campo de texto "fecha final", ingresa la fecha final del bloque actual en formato dd/mm/aaaa.
+5. Haz clic en el botón "Ok".
+6. Espera de descarga: Aguarda pacientemente hasta confirmar que el archivo del reporte se terminó de descargar en Chrome (puede demorar varios segundos o minutos dependiendo del volumen de datos). No avances al siguiente bloque hasta que la descarga esté 100% completa.
+7. Renombrado inmediato: Mueve el archivo recién descargado a una carpeta llamada Reportes_Bonificaciones/[Organizacion] y renómbralo con el formato: bonificaciones_[Organizacion]_[AAAA-MM-DD]_a_[AAAA-MM-DD].[extension] para evitar sobrescrituras.
+8. Repite desde el paso 1 (clic en "Reporte de Bonificaciones") con el siguiente bloque de 2 meses hasta llegar a la Fecha fin global, y luego continúa con la siguiente organización de la tabla.
+C. Consolidación de archivos (al finalizar las descargas de cada organización):
+1. Une todos los archivos descargados de una misma organización en un único archivo consolidado, manteniendo el encabezado una sola vez.
+2. Nombre exacto del archivo final: consolidado [nombre organizacion] [fecha fin] (por ejemplo: consolidado Clinica 1 30-11-2026.xlsx).
+3. Regla crítica — NO convertir a notación científica: Al leer, unir y guardar los archivos, desactiva cualquier conversión automática a notación científica. Trata todos los códigos, IDs, folios, números largos o RUTs como texto (string / formato Texto) para preservar los dígitos exactos (ej: si usas Python/pandas, lee con dtype=str; si usas Excel, selecciona "No convertir" o importa las columnas como Texto).
+Manejo de errores: Si un bloque no tiene datos o muestra un aviso de "sin registros", regístralo y continúa con el siguiente.Si ocurre un timeout o error de red, reintenta ese mismo bloque una vez antes de seguir.Antes de ejecutar: Muéstrame el plan completo con todos los bloques de fechas calculados para cada organización para confirmarlo.
